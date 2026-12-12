@@ -41,6 +41,11 @@ export default class Server {
           "http://localhost:5180",
           "http://localhost:8081",
           "https://bookedge-service.web.app",
+          // Orígenes extra separados por coma, definidos en el servidor (ver .env.example)
+          ...(process.env.CORS_ORIGINS || "")
+            .split(",")
+            .map((o) => o.trim())
+            .filter(Boolean),
         ],
         credentials: true,
       })
